@@ -1,0 +1,29 @@
+### 代码架构
+#### 代码目录
+- Scripts
+  - Core
+    - GameManager
+    - AudioManager
+    - ObjectPool
+  - Player
+    - PlayerController
+    - PlayerCollision
+    - PlayerData
+    - PlayerStateMachine
+  - Train
+    - TrainController
+    - TrainHeadTrigger
+    - TrainBodyTrigger
+  - Map
+    - TileSpawner
+    - TilePool
+  - Coin
+    - CoinController
+    - CoinManager
+  - PowerUps
+    - SkateBoardItem
+    - DoubleScoreItem
+  - UI
+    - ScoreUI
+    - CoinUI
+    - GameOverUI
