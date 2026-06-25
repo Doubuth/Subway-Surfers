@@ -14,7 +14,9 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
-
+# 忽略用于临时测试的文件夹
+Assets/TestScene/
+Assets/TestScene.meta
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
 *.blend1
 *.blend1.meta
