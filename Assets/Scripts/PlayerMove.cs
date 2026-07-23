@@ -19,6 +19,10 @@ public class PlayerMove:MonoBehaviour
    public float jumpHeight=2f;
    public float jumpSpeed;
 
+   public float slideTime=1f;
+   float slideDurationTime;
+   public bool isSliding=false;
+
    public void ChangeLane(InputType inputType)
     {
         if (inputType == InputType.ChangeLeft)
@@ -45,7 +49,7 @@ public class PlayerMove:MonoBehaviour
         {
             if(controller.isGrounded)
             {
-                jumpSpeed=Mathf.Sqrt(-2*gravity*jumpHeight);
+                jumpSpeed=Mathf.Sqrt(-2f*gravity*jumpHeight);
             }
         }
     }
@@ -59,6 +63,54 @@ public class PlayerMove:MonoBehaviour
         jumpSpeed=jumpSpeed+gravity*Time.deltaTime;
     }
 
+    public void Slide(InputType inputType,CharacterController controller)
+    {
+        
+        if(inputType==InputType.Slide)
+        {
+            if(!isSliding && controller.isGrounded)
+            {
+                StartSlide(controller);
+            }
+            if(!isSliding&&!controller.isGrounded)
+            {
+               jumpSpeed=Mathf.Min(-20f,jumpSpeed);
+            }
+        }
+        
+        
+       
+    }
+    public void StartSlide(CharacterController controller)
+    {
+        slideDurationTime=slideTime; 
+        isSliding=true;
+        controller.height=1f;
+        controller.center=new Vector3(0,-0.5f,0);
+       
+    }
+    public void UpdateSlide(CharacterController controller)
+    {
+         
+        if (isSliding)
+        {
+            slideDurationTime=Mathf.Clamp(slideDurationTime-Time.deltaTime,0,1f);
+           
+            if(slideDurationTime==0)
+            {
+                StopSlide(controller);
+            }
+        }
+        
+    }
+
+    public void StopSlide(CharacterController controller)
+    {
+        isSliding=false;
+        controller.height=2f;
+        controller.center=new Vector3(0,0,0);
+    }
+
     public void Move(CharacterController controller)
     {
     
@@ -68,8 +120,10 @@ public class PlayerMove:MonoBehaviour
         float moveX=Mathf.MoveTowards(transform.position.x,targetPosition,changeLaneSpeed*Time.deltaTime);
 
         UseGravity(controller);
+        UpdateSlide(controller);
 
         controller.Move(new Vector3(moveX-transform.position.x,jumpSpeed*Time.deltaTime,forwardSpeed*Time.deltaTime));
+        
     }
     
         

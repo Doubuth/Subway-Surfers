@@ -15,11 +15,12 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         playerMove.ChangeLane(playerInput.CurrentInputType);
-
         playerMove.Jump(playerInput.CurrentInputType,controller);
+        playerMove.Slide(playerInput.CurrentInputType,controller);
+
 
         playerMove.Move(controller);
-        
+
         if (playerInput.CurrentInputType == InputType.Jump)
         {
             Debug.Log("角色跳了");
