@@ -3,15 +3,19 @@ using PlayerInput;
 public class PlayerController : MonoBehaviour
 {
     private IPlayerInput playerInput;
-    
+    public PlayerMove playerMove;
+    public CharacterController controller;
     void Start()
     {
         playerInput=new PCInput();
+        playerMove=GetComponent<PlayerMove>();
+        controller=GetComponent<CharacterController>();
        
     }
     void Update()
     {
-       
+        playerMove.ChangeLane(playerInput.CurrentInputType);
+       playerMove.Move(controller);
         if (playerInput.CurrentInputType == InputType.Jump)
         {
             Debug.Log("角色跳了");
