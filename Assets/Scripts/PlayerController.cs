@@ -15,7 +15,11 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         playerMove.ChangeLane(playerInput.CurrentInputType);
-       playerMove.Move(controller);
+
+        playerMove.Jump(playerInput.CurrentInputType,controller);
+
+        playerMove.Move(controller);
+        
         if (playerInput.CurrentInputType == InputType.Jump)
         {
             Debug.Log("角色跳了");

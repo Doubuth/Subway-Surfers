@@ -15,6 +15,10 @@ public class PlayerMove:MonoBehaviour
    public float increaseSpeed=0.1f;
    public float maxForwardSpeed=20f;
 
+   public float gravity=-9.8f;
+   public float jumpHeight=2f;
+   public float jumpSpeed;
+
    public void ChangeLane(InputType inputType)
     {
         if (inputType == InputType.ChangeLeft)
@@ -35,21 +39,37 @@ public class PlayerMove:MonoBehaviour
         forwardSpeed=Mathf.Clamp(forwardSpeed+increaseSpeed*Time.deltaTime,baseForwardSpeed,maxForwardSpeed);
     }
 
-    public void Jump(InputType inputType)
+    public void Jump(InputType inputType,CharacterController controller)
     {
         if(inputType==InputType.Jump)
         {
-            //Debug.Log("角色跳了");
+            if(controller.isGrounded)
+            {
+                jumpSpeed=Mathf.Sqrt(-2*gravity*jumpHeight);
+            }
         }
+    }
+
+    public void UseGravity(CharacterController controller)
+    {
+        if(controller.isGrounded && jumpSpeed<0)
+        {
+            jumpSpeed=-1f;
+        }
+        jumpSpeed=jumpSpeed+gravity*Time.deltaTime;
     }
 
     public void Move(CharacterController controller)
     {
     
         IncreaseForwardSpeed();
+
         int targetPosition=targetLane*laneDistance;
         float moveX=Mathf.MoveTowards(transform.position.x,targetPosition,changeLaneSpeed*Time.deltaTime);
-        controller.Move(new Vector3(moveX-transform.position.x,0,forwardSpeed*Time.deltaTime));
+
+        UseGravity(controller);
+
+        controller.Move(new Vector3(moveX-transform.position.x,jumpSpeed*Time.deltaTime,forwardSpeed*Time.deltaTime));
     }
     
         
